@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beasiswa API - Open API untuk Daftar Beasiswa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding: 30px 0;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .features {
+            list-style: none;
+        }
+
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .api-key-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            word-break: break-all;
+            font-family: monospace;
+            border: 2px dashed #667eea;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .links a {
+            display: inline-block;
+            margin: 0 15px;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .links a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Beasiswa API</h1>
+            <p>Open API untuk Daftar Beasiswa Indonesia & Internasional</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>Fitur API</h2>
+                <ul class="features">
+                    <li>Database beasiswa lengkap dari berbagai negara</li>
+                    <li>Filter berdasarkan jenjang (D3, S1, S2, S3)</li>
+                    <li>Filter berdasarkan negara tujuan</li>
+                    <li>Pencarian beasiswa by keyword</li>
+                    <li>Informasi deadline yang terupdate</li>
+                    <li>Daftar beasiswa aktif (deadline belum lewat)</li>
+                    <li>Statistik beasiswa</li>
+                    <li>RESTful API dengan response JSON</li>
+                    <li>Dokumentasi lengkap dan mudah dipahami</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Daftar untuk API Key</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap *</label>
+                        <input type="text" id="name" name="name" required placeholder="Masukkan nama lengkap">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="organization">Organisasi/Institusi (Opsional)</label>
+                        <input type="text" id="organization" name="organization" placeholder="Nama universitas/perusahaan">
+                    </div>
+
+                    <button type="submit" class="btn">Dapatkan API Key Gratis</button>
+                </form>
+
+                <div id="result"></div>
+            </div>
+        </div>
+
+        <div class="links">
+            <a href="/docs.html">📚 Dokumentasi API</a>
+            <a href="/dashboard.html">🔑 Cek API Key</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const organization = document.getElementById('organization').value;
+            const resultDiv = document.getElementById('result');
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, email, organization })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.className = 'success';
+                    resultDiv.innerHTML = `
+                        <strong>✅ Registrasi Berhasil!</strong><br><br>
+                        <strong>API Key Anda:</strong>
+                        <div class="api-key-box">${data.data.api_key}</div>
+                        <p style="margin-top: 15px;">
+                            <strong>⚠️ Simpan API Key ini dengan aman!</strong><br>
+                            Gunakan API Key ini di header <code>x-api-key</code> atau query parameter <code>api_key</code> saat mengakses endpoint.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            <a href="/docs.html" style="color: #667eea; font-weight: bold;">Lihat Dokumentasi →</a>
+                        </p>
+                    `;
+                    document.getElementById('registerForm').reset();
+                } else {
+                    resultDiv.className = 'error';
+                    resultDiv.innerHTML = `<strong>❌ Error:</strong> ${data.message}`;
+                }
+                
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.className = 'error';
+                resultDiv.innerHTML = '<strong>❌ Error:</strong> Gagal menghubungi server';
+                resultDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
